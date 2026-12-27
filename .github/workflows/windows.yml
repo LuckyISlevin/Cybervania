@@ -42,9 +42,14 @@ jobs:
         with:
           name: Cybervania-Windows
           path: desktop/dist/Cybervania.exe
-      - name: Release anlegen
+      - name: Datei ans Release hängen
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
-        run: gh release create $env:GITHUB_REF_NAME desktop\dist\Cybervania.exe --title "Cybervania $env:GITHUB_REF_NAME" --notes "Portable Windows-Version (x64). Herunterladen, doppelklicken, spielen."
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -ne 0) { gh release create $tag --title "Cybervania $tag" --notes "Portable Windows-Version (x64). Herunterladen, doppelklicken, spielen." }
+          gh release upload $tag desktop\dist\Cybervania.exe --clobber
+          exit $LASTEXITCODE

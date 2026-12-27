@@ -6,7 +6,7 @@ Stand: Abschnitt 1, von Anfang bis Ende spielbar (18 Räume, 3 Fähigkeiten, 7 v
 
 ## Windows-Version ohne Installation
 
-`Cybervania.exe` doppelklicken, fertig. Die Datei liegt nicht im Repo, sondern entsteht im Workflow [Windows-Version](https://github.com/LuckyISlevin/Cybervania/actions/workflows/windows.yml) (Artefakt `Cybervania-Windows`). Die Datei ist nicht signiert, deshalb kann beim ersten Start „Der Computer wurde durch Windows geschützt“ erscheinen: „Weitere Informationen“, dann „Trotzdem ausführen“. Spielstände liegen unter `%APPDATA%\Cybervania` und bleiben beim Austausch der Datei erhalten.
+[Cybervania.exe herunterladen](https://github.com/LuckyISlevin/Cybervania/releases/latest/download/Cybervania.exe) und doppelklicken, fertig (verfügbar, sobald es ein Release gibt). Die Datei ist nicht signiert, deshalb kann beim ersten Start „Der Computer wurde durch Windows geschützt“ erscheinen: „Weitere Informationen“, dann „Trotzdem ausführen“. Spielstände liegen unter `%APPDATA%\Cybervania` und bleiben beim Austausch der Datei erhalten.
 
 Selbst bauen: `cd desktop && npm ci && npm run build`, Ergebnis in `desktop/dist/`. Ein Tag `v*` baut und testet die Datei auf Windows und legt ein Release an.
 
