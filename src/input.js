@@ -9,7 +9,7 @@ const PAD = { 0: 'jump', 1: 'dash', 2: 'throw', 3: 'throw', 5: 'dash', 7: 'dash'
 const ACTIONS = ['left', 'right', 'up', 'down', 'jump', 'throw', 'dash', 'map', 'pause', 'ok', 'full'];
 const LABELS = {
   key: { jump: 'LEERTASTE', throw: 'J', dash: 'K', map: 'M', pause: 'ESC' },
-  pad: { jump: 'A', throw: 'X', dash: 'B', map: 'SELECT', pause: 'START' },
+  pad: { jump: 'A', throw: 'X', dash: 'B', map: 'ANSICHT', pause: 'MENÜ' },
   touch: { jump: 'SPRUNG', throw: 'STERN', dash: 'DASH', map: 'KARTE', pause: 'PAUSE' },
 };
 
@@ -47,14 +47,15 @@ export class Input {
     }
   }
   pollPad() {
-    const now = {}, pads = globalThis.navigator?.getGamepads?.() || [];
+    const now = {}; let pads = [];
+    try { pads = globalThis.navigator?.getGamepads?.() || []; } catch { /* im eingebetteten Rahmen gesperrt */ }
     for (const p of pads) {
       if (!p) continue;
       for (const i in PAD) if (p.buttons[i]?.pressed) now[PAD[i]] = true;
       const [x = 0, y = 0] = p.axes;
       if (x < -.4) now.left = true; if (x > .4) now.right = true; if (y < -.55) now.up = true; if (y > .55) now.down = true;
     }
-    for (const a in now) if (!this.padDown[a]) { this.queued.add(a); this.device = 'pad'; }
+    for (const a in now) if (!this.padDown[a]) { this.queued.add(a); this.device = 'pad'; if (a === 'dash') this.back = true; }
     this.padDown = now;
   }
   // Einmal pro Logik-Frame. Kurze Tastendrücke gehen durch queued nicht verloren.
@@ -62,7 +63,7 @@ export class Input {
     this.pollPad();
     const held = new Set([...this.keys].map(k => KEYS[k])), s = this.state;
     for (const a of ACTIONS) { s[a + 'P'] = this.queued.has(a); s[a] = held.has(a) || !!this.touch[a] || !!this.padDown[a] || s[a + 'P']; }
-    this.queued.clear();
+    this.queued.clear(); s.backP = !!this.back; this.back = false; // B-Taste in Menüs
     return s;
   }
   label(a) { return LABELS[this.device][a] || a.toUpperCase(); }

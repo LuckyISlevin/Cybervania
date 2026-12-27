@@ -19,7 +19,8 @@ const setMode = m => { mode = m; };
 const persist = s => { save = s; store.set('stand', s); };
 const begin = s => { game = new Game({ save: s, sfx: n => audio.sfx(n), options }); game.onSave = persist; if (!s) persist(game.toSave()); setMode('play'); };
 const saveOptions = () => { audio.volumes(); store.set('optionen', options); };
-const fullscreen = () => (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.())?.catch?.(() => {});
+const desktop = window.desktop; // nur in der Windows-Version vorhanden, siehe desktop/preload.cjs
+const fullscreen = () => desktop ? desktop.fullscreen() : (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.())?.catch?.(() => {});
 
 const cycle = k => () => { options[k] = (options[k] + 2) % 12; if (options[k] > 10) options[k] = 0; saveOptions(); };
 const optionItems = () => [
@@ -45,6 +46,7 @@ function toTitle() {
     ...(save ? [{ label: 'WEITER', act: () => begin(save) }] : []),
     { label: 'NEUES SPIEL', act: () => { if (save) { menus.confirm.i = 1; setMode('confirm'); } else { introT = 0; setMode('intro'); } } },
     { label: 'STEUERUNG', act: () => setMode('help') }, { label: 'OPTIONEN', act: () => setMode('options') }, { label: 'VOLLBILD', act: fullscreen },
+    ...(desktop ? [{ label: 'BEENDEN', act: () => desktop.quit() }] : []),
   ]; menus.title.i = 0;
 }
 toTitle();
@@ -59,6 +61,7 @@ const activeMenu = () => mode === 'play' ? (game?.mode === 'dead' && game.deadT 
 
 function step() {
   const inp = input.sample();
+  if (input.device === 'pad' && (inp.okP || inp.jumpP)) audio.start();
   if (inp.fullP) fullscreen();
   if (mode === 'play') {
     if (game.mode === 'dead') { if (game.deadT > 70) navigate(menus.dead, inp); game?.update(inp); }
@@ -66,9 +69,9 @@ function step() {
     else if (inp.pauseP && game.mode === 'play') { menus.pause.i = 0; setMode('pause'); audio.sfx('menu'); }
     else if (inp.mapP && game.mode === 'play') { setMode('map'); audio.sfx('menu'); }
     else game.update(inp);
-  } else if (mode === 'map') { if (inp.mapP || inp.pauseP) setMode('play'); }
+  } else if (mode === 'map') { if (inp.mapP || inp.pauseP || inp.backP) setMode('play'); }
   else if (mode === 'intro') { introT++; if (introT > 30 && (inp.jumpP || inp.okP || inp.throwP || inp.pauseP)) begin(null); }
-  else if (inp.pauseP && mode !== 'title') setMode(mode === 'pause' ? 'play' : mode === 'help' && game ? 'pause' : 'title');
+  else if ((inp.pauseP || inp.backP) && mode !== 'title') setMode(mode === 'pause' ? 'play' : mode === 'help' && game ? 'pause' : 'title');
   else navigate(menus[mode], inp);
   audio.play(mode === 'play' || mode === 'map' || mode === 'pause' ? (game?.boss ? 'boss' : game?.room.zone) : mode === 'help' && game ? game.room.zone : 'title');
 }

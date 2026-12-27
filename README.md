@@ -26,7 +26,8 @@ Dann <http://localhost:8080> öffnen. Direkt per Doppelklick auf `index.html` ge
 | Impulsstern (später) | Stern-Taste halten, loslassen | ebenso |
 | Schattenschritt (später) | K, C oder Shift | B, RB oder RT |
 | Durch Plattform fallen | Runter + Springen | ebenso |
-| Karte / Pause / Vollbild | M / Esc / F | Select / Start / – |
+| Menü zurück | Esc | B |
+| Karte / Pause / Vollbild | M / Esc / F | Ansicht / Menü / – |
 
 Touch-Tasten erscheinen auf Geräten ohne Maus automatisch. Im Pausenmenü gibt es Lautstärke, Bildwackeln und einen Schonmodus (halber Schaden).
 

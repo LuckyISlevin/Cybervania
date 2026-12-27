@@ -188,7 +188,7 @@ export class Renderer {
   help(menu, input) {
     this.x.globalAlpha = .88; this.R(0, 0, VIEW_W, VIEW_H, '#07060f'); this.x.globalAlpha = 1; text(this.x, menu.title, VIEW_W / 2, 14, { align: 'center', scale: 2, color: '#38e8ff' });
     text(this.x, 'TASTATUR', 150, 40, { color: '#ffb45a' }); text(this.x, 'GAMEPAD', 286, 40, { color: '#ffb45a' });
-    [['LAUFEN', 'A D / PFEILE', 'STICK'], ['ZIELEN', 'W S / PFEILE', 'STICK'], ['SPRINGEN', 'LEERTASTE', 'A'], ['WURFSTERN', 'J ODER X', 'X ODER Y'], ['SCHATTENSCHRITT', 'K ODER SHIFT', 'B ODER RB'], ['DURCH PLATTFORM', 'S + LEERTASTE', 'UNTEN + A'], ['KARTE', 'M ODER TAB', 'SELECT'], ['PAUSE', 'ESC ODER P', 'START'], ['VOLLBILD', 'F', '-']].forEach((r, i) => { text(this.x, r[0], 40, 55 + i * 14, { color: '#a5abc9' }); text(this.x, r[1], 150, 55 + i * 14); text(this.x, r[2], 286, 55 + i * 14); });
+    [['LAUFEN', 'A D / PFEILE', 'STICK'], ['ZIELEN', 'W S / PFEILE', 'STICK'], ['SPRINGEN', 'LEERTASTE', 'A'], ['WURFSTERN', 'J ODER X', 'X ODER Y'], ['SCHATTENSCHRITT', 'K ODER SHIFT', 'B ODER RB'], ['DURCH PLATTFORM', 'S + LEERTASTE', 'UNTEN + A'], ['KARTE', 'M ODER TAB', 'ANSICHT'], ['PAUSE', 'ESC ODER P', 'MENÜ'], ['VOLLBILD', 'F', '-']].forEach((r, i) => { text(this.x, r[0], 40, 55 + i * 14, { color: '#a5abc9' }); text(this.x, r[1], 150, 55 + i * 14); text(this.x, r[2], 286, 55 + i * 14); });
     this.menu(menu, 172, 192);
   }
   lines(arr, y, t) { arr.forEach((l, i) => { const n = Math.max(0, Math.floor((t - i * 40) / 1.2)); text(this.x, l.slice(0, n), VIEW_W / 2 - width(l) / 2, y + i * 16); }); }
