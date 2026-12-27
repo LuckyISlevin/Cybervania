@@ -2,6 +2,10 @@
 html, body { margin: 0; height: 100%; background: #07060f; color: #e8ecff; font: 16px/1.5 system-ui, sans-serif; overflow: hidden; overscroll-behavior: none; }
 #buehne { position: fixed; inset: 0; display: grid; place-items: center; background: #07060f; }
 #spiel { display: block; image-rendering: pixelated; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+#spiel[hidden] { display: none; }
+#hinweis { max-width: 34rem; padding: 24px; font-size: 18px; }
+#hinweis h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.2; }
+#hinweis a { color: #38e8ff; font-weight: 600; }
 
 /* Touch ist Zweitbedienung: im Querformat über dem Bild, im Hochformat darunter */
 #touch[hidden] { display: none; }

@@ -16,8 +16,18 @@
     <div class="system"><button type="button" data-act="map">Karte</button><button type="button" data-act="pause">Pause</button></div>
     <div class="aktion"><button type="button" data-act="dash">Dash</button><button type="button" data-act="throw">Stern</button><button type="button" data-act="jump">Sprung</button></div>
   </div>
+  <div id="hinweis" hidden>
+    <h1>Cybervania startet so nicht</h1>
+    <p>Das hier ist der Quellcode. Zum Spielen brauchst du die Windows-Version:</p>
+    <p><a href="https://github.com/LuckyISlevin/Cybervania/releases/latest/download/Cybervania.exe">Cybervania.exe herunterladen</a></p>
+    <p>Für Entwickler: im Projektordner <code>npm start</code> ausführen und <code>http://localhost:8080</code> öffnen.</p>
+  </div>
   <noscript>Cybervania braucht JavaScript.</noscript>
 </main>
+<script>
+// Browser laden ES-Module nicht über file://, ohne Hinweis bliebe die Seite leer
+if (location.protocol === 'file:') { document.getElementById('hinweis').hidden = false; document.getElementById('spiel').hidden = true; }
+</script>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>
