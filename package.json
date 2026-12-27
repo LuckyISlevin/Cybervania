@@ -1,0 +1,11 @@
+{
+  "name": "cybervania",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cyberpunk-Ninja-Metroidvania im erweiterten 16-Bit-Stil",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node tests/world.test.mjs && node tests/game.test.mjs && node tests/reach.test.mjs"
+  }
+}

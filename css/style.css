@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #07060f; color: #e8ecff; font: 16px/1.5 system-ui, sans-serif; overflow: hidden; overscroll-behavior: none; }
+#buehne { position: fixed; inset: 0; display: grid; place-items: center; background: #07060f; }
+#spiel { display: block; image-rendering: pixelated; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+/* Touch ist Zweitbedienung: im Querformat über dem Bild, im Hochformat darunter */
+#touch[hidden] { display: none; }
+#touch { position: absolute; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#touch > * { position: absolute; }
+#touch button, [data-pad] { pointer-events: auto; touch-action: none; border: 2px solid #38e8ff99; background: #0a081899; color: #e8ecff; border-radius: 50%; font: 600 13px/1 system-ui, sans-serif; }
+[data-pad] { left: 20px; bottom: 20px; width: 150px; height: 150px; background: linear-gradient(#38e8ff66, #38e8ff66) center / 70% 3px no-repeat, linear-gradient(#38e8ff66, #38e8ff66) center / 3px 70% no-repeat, #0a081899; }
+.aktion { right: 20px; bottom: 20px; width: 190px; height: 160px; }
+.aktion button { position: absolute; width: 74px; height: 74px; }
+.aktion [data-act=jump] { right: 0; bottom: 0; } .aktion [data-act=throw] { right: 84px; bottom: 18px; border-color: #ff3d9acc; } .aktion [data-act=dash] { right: 24px; bottom: 84px; border-color: #a07affcc; }
+.system { left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 10px; }
+.system button { min-width: 64px; height: 44px; border-radius: 10px; }
+@media (orientation: portrait) { .mit-touch { place-items: start center !important; } }

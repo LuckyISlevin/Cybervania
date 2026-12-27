@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Cybervania</title>
+<meta name="claude:search" content="Cybervania: ein spielbares 2D-Metroidvania im erweiterten 16-Bit-Pixelstil. Eine Cyberpunk-Ninja erkundet einen Turm, wirft Wurfsterne, findet Fähigkeiten, besiegt zwei Bosse und nutzt eine Karte. Steuerung mit Tastatur, Gamepad oder Touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07060f">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="buehne">
+  <canvas id="spiel" tabindex="0" role="application" aria-label="Cybervania, Actionspiel. Bewegen mit A und D, springen mit Leertaste, Wurfstern mit J, Schattenschritt mit K, Karte mit M, Pause mit Escape."></canvas>
+  <div id="touch" hidden>
+    <div data-pad aria-hidden="true"></div>
+    <div class="system"><button type="button" data-act="map">Karte</button><button type="button" data-act="pause">Pause</button></div>
+    <div class="aktion"><button type="button" data-act="dash">Dash</button><button type="button" data-act="throw">Stern</button><button type="button" data-act="jump">Sprung</button></div>
+  </div>
+  <noscript>Cybervania braucht JavaScript.</noscript>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
