@@ -4,7 +4,13 @@
 
 Stand: Abschnitt 1, von Anfang bis Ende spielbar (18 Räume, 3 Fähigkeiten, 7 versteckte Upgrades, 2 Bosse).
 
-## Starten (PC)
+## Windows-Version ohne Installation
+
+`Cybervania.exe` aus den [Releases](https://github.com/LuckyISlevin/Cybervania/releases) laden und doppelklicken. Die Datei ist nicht signiert, deshalb kann beim ersten Start „Der Computer wurde durch Windows geschützt“ erscheinen: „Weitere Informationen“, dann „Trotzdem ausführen“. Spielstände liegen unter `%APPDATA%\\Cybervania` und bleiben beim Austausch der Datei erhalten.
+
+Selbst bauen: `cd desktop && npm ci && npm run build`, Ergebnis in `desktop/dist/`. Ein Tag `v*` baut und testet die Datei auf Windows und legt ein Release an.
+
+## Aus dem Quellcode starten
 
 Voraussetzung: [Node.js](https://nodejs.org) ab Version 20. Keine Abhängigkeiten, kein Build.
 

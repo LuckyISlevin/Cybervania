@@ -1,0 +1,15 @@
+{
+  "name": "cybervania-desktop",
+  "productName": "Cybervania",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Cybervania als portable Windows-Version",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
